@@ -129,6 +129,16 @@
 // ---------- movimento da página (tudo respeita "reduzir movimento"; sem script, o conteúdo aparece normal) ----------
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// vídeo do prédio (1,2 MB) só baixa perto da tela: no celular vindo do Stories, a 1ª tela não disputa a rede com ele
+document.querySelectorAll('video[data-src]').forEach(v => {
+  if (calmo || !('IntersectionObserver' in window)) return; // fica a imagem de capa
+  const io = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return;
+    io.disconnect(); v.src = v.dataset.src; v.play().catch(() => {});
+  }, { rootMargin: '300px 0px' });
+  io.observe(v);
+});
+
 if (!calmo && 'IntersectionObserver' in window) {
   document.documentElement.classList.add('js');
 
