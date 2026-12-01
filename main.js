@@ -18,6 +18,7 @@
   const f = dlg.querySelector('.fm-p1'), nome = f.elements.nome, whats = f.elements.whats;
   const btn = f.querySelector('[data-enviar]'), msg = f.querySelector('.fm-erro'), rotulo = btn.textContent;
   const base = pagar.href; // já com UTMs/src (bloco de cima)
+  const p2 = dlg.querySelector('.fm-p2');
   let indo = false;
   // celular/fixo do Brasil → "55" + DDD + número; senão null
   const validar = s => {
@@ -51,7 +52,7 @@
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     try { const g = JSON.parse(localStorage.getItem('smo_form') || 'null'); if (g && !whats.value) { nome.value = g.nome || ''; whats.value = g.whats || ''; } } catch { /* sem storage */ }
-    indo = false; btn.disabled = false; btn.textContent = rotulo; msg.textContent = '';
+    indo = false; btn.disabled = false; btn.textContent = rotulo; msg.textContent = ''; f.hidden = false; p2.hidden = true;
     dlg.showModal();
     (nome.value ? whats : nome).focus();
   });
@@ -63,14 +64,18 @@
     if (indo) return;
     const ph = validar(whats.value), n = nome.value.trim().replace(/\s+/g, ' ').slice(0, 80);
     if (!ph) { msg.textContent = 'Opa, confere o número com DDD? 🙂'; whats.setAttribute('aria-invalid', 'true'); whats.focus(); return; }
-    indo = true; btn.disabled = true; btn.textContent = 'Abrindo…';
+    indo = true; btn.disabled = true; btn.textContent = 'Enviando…';
     try { localStorage.setItem('smo_form', JSON.stringify({ nome: n, whats: whats.value })); } catch { /* ok */ }
     const u = new URL(base);
     if (n) u.searchParams.set('name', n);
     u.searchParams.set('phoneac', ph.slice(2, 4)); u.searchParams.set('phonenumber', ph.slice(4));
     const retomar = new URL(u); retomar.searchParams.set('src', 'recuperacao'); // link que o WhatsApp manda
     try { window.mcRastreio && window.mcRastreio.evento('Lead', { nome: n || undefined, ph: '+' + ph, retomar: retomar.toString() }); } catch { /* rastreio nunca bloqueia */ }
-    irPagar(n, ph);
+    // passo 2: entrega o guia na hora (o WhatsApp leva ~15 min) e deixa o checkout como escolha, não como surpresa
+    f.hidden = true; p2.hidden = false;
+    p2.querySelector('[data-nome]').textContent = n ? ', ' + n.split(' ')[0] : '';
+    p2.querySelector('[data-condicoes]').onclick = () => irPagar(n, ph);
+    p2.querySelector('.fm-guia').focus();
   });
   // voltou do checkout pelo "voltar": destrava
   addEventListener('pageshow', e => { if (e.persisted) { indo = false; btn.disabled = false; btn.textContent = rotulo; } });

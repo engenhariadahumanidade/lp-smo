@@ -310,6 +310,10 @@ a, button, summary { touch-action: manipulation; }
 .fm-ir:disabled { opacity: .7; cursor: progress; }
 .fm-seg { font-size: 14px; font-weight: 600; color: var(--suave); text-align: center; }
 .fm-lgpd { font-size: 13px; color: #6b7393; text-align: center; line-height: 1.45; }
+.fm-p2 { position: relative; padding: 30px 26px 24px; display: grid; gap: 14px; }
+.fm-p2[hidden], .fm form[hidden] { display: none; }
+.fm-guia { width: 100%; text-align: center; padding: 20px 18px; border-radius: 12px; font-size: 18px; box-shadow: 0 6px 0 #0e9fb8; }
+.fm-cond { width: 100%; padding: 16px; border: 2px solid var(--noite); border-radius: 12px; background: var(--branco); color: var(--noite); font: 800 17px/1.2 var(--titulo); cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .fm[open] { animation: none; } }
 
 /* credencial e-MEC */
