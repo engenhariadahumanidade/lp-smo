@@ -47,6 +47,10 @@ window.mcValor = 0; // o valor só entra depois do formulário (main.js)
     <div class="hero-texto">
       <h1>A empresa fez o mapa da NR‑1. <em>E depois?</em></h1>
       <p class="hero-sub">Quem conduz as ações com as equipes é o <strong>Facilitador de Bem-Estar Organizacional</strong>. A <strong>Formação SMO</strong> prepara terapeutas e profissionais de saúde e de RH para esse lugar.</p>
+      <script>/* mesma promessa do anúncio de onde a pessoa veio (utm_content = id do anúncio); os outros veem o padrão */
+      (function(){var u=new URLSearchParams(location.search).get('utm_content')||'',h=document.querySelector('.hero h1'),s=document.querySelector('.hero-sub');
+      if(u==='52569115810673'||u==='52569317450473')h.innerHTML='200 horas de certificado que você <em>confere no e‑MEC.</em>';
+      else if(u==='52569115810873'){h.innerHTML='A NR‑1 abriu um lugar para a <em>sua formação em saúde.</em>';s.innerHTML='Enfermagem, fisioterapia, nutrição, psicologia: conduza as ações com as equipes como <strong>Facilitador de Bem-Estar Organizacional</strong>, de forma educativa e sem caráter clínico.';}})();</script>
       <div class="compra">
         <div class="preco"><p class="preco-gancho">Comece pelo guia grátis.</p><p class="preco-parc">O passo a passo de uma Roda Estruturada, com checklist, na hora. E as condições especiais da formação, válidas até 05/12.</p></div>
         <a class="botao quero" data-pos="hero" href="#oferta">Quero o guia grátis</a>
