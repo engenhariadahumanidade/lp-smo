@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1338">
+<title>Fale com a Maia | Formação SMO</title>
+<link rel="icon" href="img/edh/logo-edh-branco.png">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 24px 18px;
+         background: #0a1338; color: #fff; font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { width: 100%; max-width: 440px; display: grid; gap: 18px; text-align: center; }
+  .logo { height: 54px; justify-self: center; }
+  h1 { font-size: 27px; line-height: 1.15; font-weight: 800; }
+  h1 em { font-style: normal; color: #22d3ee; }
+  .foto { width: 100%; border-radius: 16px; aspect-ratio: 16/10; object-fit: cover; }
+  .wa { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 18px; border-radius: 999px;
+        background: #25d366; color: #0a1338; font-weight: 800; font-size: 20px; text-decoration: none; }
+  .wa:focus-visible { outline: 3px solid #22d3ee; outline-offset: 3px; }
+  .mec { font-size: 14px; color: #c9d1ee; }
+  .leg { font-size: 12px; color: #8f9ac4; margin-top: -10px; }
+</style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','29314208411565278');
+</script>
+<script async src="https://estudioedh.comunidadeneuroquantica.com.br/webhooks/t.js?c=cmv5r18hl00012itk320ee3qz&p=smo"></script>
+</head>
+<body>
+<main>
+  <img class="logo" src="img/edh/logo-edh-branco.png" alt="Engenharia da Humanidade">
+  <h1>Receba grátis o <em>Guia de bolso da Roda Estruturada</em> no seu WhatsApp</h1>
+  <p>A Maia te manda o guia na hora e tira suas dúvidas sobre a Formação SMO: Facilitador de Bem-Estar Organizacional.</p>
+  <img class="foto" src="img/edh/campo-roda.webp" alt="Roda Estruturada com uma equipe" width="880" height="550">
+  <p class="leg">Rostos alterados para preservar a privacidade.</p>
+  <!-- a mensagem pronta tem o gatilho "Roda Estruturada": o ManyClone cria o lead e a Maia responde sozinha -->
+  <a class="wa" id="wa" href="https://wa.me/5511984898320?text=Quero%20o%20guia%20gr%C3%A1tis%20da%20Roda%20Estruturada">Falar com a Maia no WhatsApp</a>
+  <p class="mec">Extensão universitária de 200 h · Faculdade Singular Futurus · e-MEC 19207 · nota 5</p>
+</main>
+<script>
+  document.getElementById('wa').addEventListener('click', function () {
+    try { window.fbq && fbq('track', 'Contact'); window.mcRastreio && window.mcRastreio.evento('Contact'); } catch (e) {}
+  });
+</script>
+</body>
+</html>
