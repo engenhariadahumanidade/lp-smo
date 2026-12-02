@@ -349,7 +349,7 @@ a, button, summary { touch-action: manipulation; }
 .preco-oculto { filter: blur(9px); user-select: none; pointer-events: none; }
 
 /* depoimento (aluna real, texto sem edição, autorizado 02/12) */
-.depo { padding: var(--sec) 0; }
+.depo { padding: clamp(40px, 5vw, 72px) 0 var(--sec); }
 .depo-tag { color: var(--ciano); font: 700 14px/1 var(--titulo); letter-spacing: .14em; text-transform: uppercase; }
 .depo-frase { margin: 24px 0 0; font: 900 clamp(32px, 4.4vw, 68px)/1 var(--titulo); letter-spacing: -.04em; max-width: 20ch; }
 .depo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 64px); margin-top: 48px; color: var(--nevoa); }
