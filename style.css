@@ -347,3 +347,12 @@ a, button, summary { touch-action: manipulation; }
 /* 30/11: preço só no checkout */
 .preco-gancho { font: 800 clamp(28px, 3vw, 44px)/1.05 var(--titulo); letter-spacing: -.03em; margin: 4px 0; }
 .preco-oculto { filter: blur(9px); user-select: none; pointer-events: none; }
+
+/* depoimento (aluna real, texto sem edição, autorizado 02/12) */
+.depo { padding: var(--sec) 0; }
+.depo-tag { color: var(--ciano); font: 700 14px/1 var(--titulo); letter-spacing: .14em; text-transform: uppercase; }
+.depo-frase { margin: 24px 0 0; font: 900 clamp(32px, 4.4vw, 68px)/1 var(--titulo); letter-spacing: -.04em; max-width: 20ch; }
+.depo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 64px); margin-top: 48px; color: var(--nevoa); }
+.depo-quem { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.15); font-size: 16px; color: var(--nevoa); }
+.depo-quem strong { color: var(--branco); }
+@media (max-width: 900px) { .depo-grid { grid-template-columns: 1fr; } }
