@@ -356,4 +356,6 @@ a, button, summary { touch-action: manipulation; }
 .depo-quem { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.15); font-size: 16px; color: var(--nevoa); }
 .depo-quem strong { color: var(--branco); }
 .depo-2 { margin-top: clamp(56px, 7vw, 96px); }
+.depo-com-foto { display: flex; align-items: center; gap: 14px; }
+.depo-com-foto img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
 @media (max-width: 900px) { .depo-grid { grid-template-columns: 1fr; } }
